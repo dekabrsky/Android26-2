@@ -3,6 +3,9 @@
 package ru.urfu.droidpractice1.content
 
 import android.content.Intent
+import android.util.Log
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -15,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
@@ -25,19 +29,29 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import ru.urfu.droidpractice1.R
+import ru.urfu.droidpractice1.SecondActivity
 import ru.urfu.droidpractice1.ui.theme.DroidPractice1Theme
 
 @Composable
-fun MainActivityScreen(
-    isSecondArticleRead: Boolean = false,
-    onNavigateToSecondArticle: () -> Unit = {}
-) {
+fun MainActivityScreen() {
     var likes by rememberSaveable { mutableIntStateOf(0) }
     var dislikes by rememberSaveable { mutableIntStateOf(0) }
+    var isSecondArticleRead by rememberSaveable { mutableStateOf(false) }
 
     val context = LocalContext.current
     val shareText = "Рекомендую к прочтению: ${stringResource(id = R.string.article_title)}\n\n" +
             "Фигурное катание – конькобежный олимпийский вид спорта..."
+
+    val secondActivityLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == android.app.Activity.RESULT_OK) {
+            isSecondArticleRead = result.data?.getBooleanExtra(
+                SecondActivity.EXTRA_IS_READ, false
+            ) ?: false
+            Log.d("MainActivity", "Вторая статья прочитана: $isSecondArticleRead")
+        }
+    }
 
     DroidPractice1Theme {
         Scaffold(
@@ -79,7 +93,6 @@ fun MainActivityScreen(
                     modifier = Modifier.padding(bottom = 24.dp)
                 )
 
-                // Заголовок раздела: История
                 Text(
                     text = "История возникновения и развития фигурного катания",
                     style = MaterialTheme.typography.headlineSmall,
@@ -109,7 +122,12 @@ fun MainActivityScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 8.dp)
-                        .clickable { onNavigateToSecondArticle() }
+                        .alpha(if (isSecondArticleRead) 0.4f else 1f)
+                        .clickable {
+                            val intent = Intent(context, SecondActivity::class.java)
+                            intent.putExtra(SecondActivity.EXTRA_IS_READ, isSecondArticleRead)
+                            secondActivityLauncher.launch(intent)
+                        }
                 ) {
                     Text(
                         text = "В 1742 году в Эдинбурге появился первый клуб любителей фигурного катания, тогда же был придуман первый перечень обязательных фигур и первые правила.",
@@ -152,11 +170,7 @@ fun MainActivityScreen(
                                 modifier = Modifier.size(24.dp)
                             )
                         }
-                        Text(
-                            text = "$likes",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold
-                        )
+                        Text(text = "$likes", fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     }
 
                     Spacer(modifier = Modifier.width(16.dp))
@@ -170,11 +184,7 @@ fun MainActivityScreen(
                                 modifier = Modifier.size(24.dp)
                             )
                         }
-                        Text(
-                            text = "$dislikes",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold
-                        )
+                        Text(text = "$dislikes", fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     }
                 }
 

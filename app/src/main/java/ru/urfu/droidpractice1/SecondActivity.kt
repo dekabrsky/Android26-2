@@ -4,49 +4,57 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import android.widget.Switch
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.Toolbar
+import ru.urfu.droidpractice1.databinding.ActivitySecondBinding
 
 class SecondActivity : AppCompatActivity() {
 
-    private lateinit var switchRead: Switch
+    private lateinit var binding: ActivitySecondBinding
     private var isRead = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_second)
+        binding = ActivitySecondBinding.inflate(layoutInflater)
+        setContentView(binding.root)
         Log.d("SecondActivity", "onCreate")
 
-        val toolbar = findViewById<Toolbar>(R.id.toolbar)
-        setSupportActionBar(toolbar)
+        setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.title = "Статья"
 
-        isRead = intent.getBooleanExtra(EXTRA_IS_READ, false)
+        isRead = savedInstanceState?.getBoolean(EXTRA_IS_READ, false)
+            ?: intent.getBooleanExtra(EXTRA_IS_READ, false)
 
-        switchRead = findViewById(R.id.switch_read)
-        switchRead.isChecked = isRead
+        binding.switchRead.isChecked = isRead
 
-        switchRead.setOnCheckedChangeListener { _, isChecked ->
+        binding.switchRead.setOnCheckedChangeListener { _, isChecked ->
             isRead = isChecked
-            val resultIntent = Intent()
-            resultIntent.putExtra(EXTRA_IS_READ, isRead)
-            setResult(Activity.RESULT_OK, resultIntent)
             Log.d("SecondActivity", "Прочитано: $isRead")
         }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                finishWithResult()
+            }
+        })
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(EXTRA_IS_READ, isRead)
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        onBackPressed()
+        finishWithResult()
         return true
     }
 
-    override fun onBackPressed() {
+    private fun finishWithResult() {
         val resultIntent = Intent()
         resultIntent.putExtra(EXTRA_IS_READ, isRead)
         setResult(Activity.RESULT_OK, resultIntent)
-        super.onBackPressed()
+        finish()
     }
 
     override fun onResume() {
