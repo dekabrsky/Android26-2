@@ -32,7 +32,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/second_article_heading"
-                android:textSize="24sp"
+                android:textAppearance="?android:attr/textAppearanceLarge"
                 android:textColor="@color/black"
                 android:gravity="start" />
 
@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="@string/second_article_body"
-                android:textSize="16sp"
+                android:textAppearance="?android:attr/textAppearanceMedium"
                 android:textColor="@color/black"
                 android:gravity="start"
                 android:lineSpacingMultiplier="1.2" />
@@ -66,7 +66,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/read_switch"
-                    android:textSize="16sp"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
                     android:textColor="@color/black" />
 
                 <Switch
