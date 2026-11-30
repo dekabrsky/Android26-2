@@ -1,6 +1,5 @@
 package ru.urfu.droidpractice1
 
-import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -21,19 +20,25 @@ class SecondActivity : ComponentActivity() {
 
         binding.image.load(getString(R.string.second_article_image))
 
-        val alreadyRead = intent.getBooleanExtra(EXTRA_IS_READ, false)
+        val alreadyRead = savedInstanceState?.getBoolean(EXTRA_IS_READ)
+            ?: intent.getBooleanExtra(EXTRA_IS_READ, false)
         binding.readSwitch.isChecked = alreadyRead
+
+        setResult(
+            RESULT_OK,
+            Intent().putExtra(EXTRA_IS_READ, alreadyRead)
+        )
 
         binding.readSwitch.setOnCheckedChangeListener { _, isChecked ->
             setResult(
-                Activity.RESULT_OK,
+                RESULT_OK,
                 Intent().putExtra(EXTRA_IS_READ, isChecked)
             )
         }
+    }
 
-        setResult(
-            Activity.RESULT_OK,
-            Intent().putExtra(EXTRA_IS_READ, binding.readSwitch.isChecked)
-        )
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(EXTRA_IS_READ, binding.readSwitch.isChecked)
     }
 }
