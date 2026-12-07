@@ -1,0 +1,8 @@
+<resources>
+    <string name="tea_ceremony_image_url" translatable="false">
+        https://images.unsplash.com/photo-1601831753677-01f960be19eb
+    </string>
+    <string name="milky_oolong_image_url" translatable="false">
+        https://www.cantata.ru/upload/iblock/8ee/ulun.jpg
+    </string>
+</resources>
