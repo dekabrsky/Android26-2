@@ -1,6 +1,9 @@
 package ru.urfu.droidpractice1.content
 
+import android.app.Activity
 import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -114,12 +117,31 @@ private fun MarsArticle() {
         ) {
             Text(stringResource(R.string.share_article))
         }
-        OutlinedButton(
-            modifier = Modifier.fillMaxWidth(),
-            onClick = { context.startActivity(Intent(context, SecondActivity::class.java)) }
-        ) {
-            Text(stringResource(R.string.read_jupiter))
+        JupiterLink()
+    }
+}
+
+@Composable
+private fun JupiterLink() {
+    val context = LocalContext.current
+    var isRead by rememberSaveable { mutableStateOf(false) }
+    val launcher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            isRead = result.data?.getBooleanExtra(SecondActivity.EXTRA_READ, isRead) ?: isRead
         }
+    }
+
+    OutlinedButton(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = {
+            val intent = Intent(context, SecondActivity::class.java)
+                .putExtra(SecondActivity.EXTRA_READ, isRead)
+            launcher.launch(intent)
+        }
+    ) {
+        Text(stringResource(if (isRead) R.string.jupiter_read else R.string.read_jupiter))
     }
 }
 

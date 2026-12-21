@@ -70,6 +70,15 @@
             <TextView
                 style="@style/JupiterBody"
                 android:text="@string/jupiter_io" />
+
+            <Switch
+                android:id="@+id/read_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:minHeight="48dp"
+                android:text="@string/mark_read"
+                android:textSize="18sp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
