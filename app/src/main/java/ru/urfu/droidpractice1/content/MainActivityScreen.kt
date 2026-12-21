@@ -102,14 +102,21 @@ fun MainActivityScreen(
                 )
                 HorizontalDivider()
                 Text(
-                    text = stringResource(R.string.article_rating, rating),
+                    text = stringResource(R.string.article_rating, rating.coerceAtLeast(0)),
                     style = typography.titleMedium
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { rating++ }, modifier = Modifier.weight(1f)) {
+                    OutlinedButton(
+                        onClick = { rating = rating.coerceAtLeast(0) + 1 },
+                        modifier = Modifier.weight(1f)
+                    ) {
                         Text(stringResource(R.string.like))
                     }
-                    OutlinedButton(onClick = { rating-- }, modifier = Modifier.weight(1f)) {
+                    OutlinedButton(
+                        onClick = { if (rating > 0) rating-- },
+                        modifier = Modifier.weight(1f),
+                        enabled = rating > 0
+                    ) {
                         Text(stringResource(R.string.dislike))
                     }
                 }
