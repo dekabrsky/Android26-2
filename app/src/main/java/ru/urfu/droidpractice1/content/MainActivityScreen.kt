@@ -1,5 +1,6 @@
 package ru.urfu.droidpractice1.content
 
+import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -19,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -43,6 +46,7 @@ fun MainActivityScreen() {
 
 @Composable
 private fun MarsArticle() {
+    val context = LocalContext.current
     val type = MaterialTheme.typography
     val colors = MaterialTheme.colorScheme
     Column(
@@ -79,6 +83,28 @@ private fun MarsArticle() {
         Text(stringResource(R.string.mars_sunset), style = type.bodyLarge)
         Text(stringResource(R.string.mars_time_title), style = type.titleLarge)
         Text(stringResource(R.string.mars_time), style = type.bodyLarge)
+        Button(
+            modifier = Modifier.fillMaxWidth(),
+            onClick = {
+                val article = listOf(
+                    R.string.mars_title,
+                    R.string.mars_intro,
+                    R.string.mars_dust_title,
+                    R.string.mars_dust,
+                    R.string.mars_sunset,
+                    R.string.mars_time_title,
+                    R.string.mars_time
+                ).joinToString("\n\n") { context.getString(it) }
+
+                val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                    this.type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, article)
+                }
+                context.startActivity(Intent.createChooser(sendIntent, null))
+            }
+        ) {
+            Text(stringResource(R.string.share_article))
+        }
     }
 }
 
