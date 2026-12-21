@@ -1,4 +1,22 @@
 <resources>
-    <string name="app_name">DroidPractice1</string>
+    <string name="app_name">Две статьи</string>
     <string name="article_title">Статья</string>
+    <string name="first_title">Поход в горы</string>
+    <string name="first_intro">Как провести выходные на природе и подготовиться к прогулке.</string>
+    <string name="first_body">Поход в горы помогает отвлечься от учебы и сменить обстановку. Для первой прогулки лучше выбрать знакомый и несложный маршрут.\n\nПеред выходом стоит проверить погоду, взять воду, перекус и удобную обувь. Лучше идти с друзьями и заранее договориться о времени возвращения.\n\nЕсли хочется начать с чего-то попроще, можно отправиться на прогулку по лесу.</string>
+    <string name="second_title">Прогулка по лесу</string>
+    <string name="second_intro">Небольшой маршрут на свежем воздухе.</string>
+    <string name="second_body">Для прогулки по лесу не нужно специальное снаряжение. Достаточно удобной одежды, воды и заряженного телефона.\n\nЛучше выбирать обозначенные тропы, чтобы не потеряться. По дороге можно сделать фотографии, послушать птиц и отдохнуть.\n\nПосле прогулки важно оставить место таким же чистым, каким оно было до вашего прихода.</string>
+    <string name="share">Поделиться статьей</string>
+    <string name="open_article">Открыть вторую статью</string>
+    <string name="read">Прочитано</string>
+    <string name="article_read">Статус: прочитано</string>
+    <string name="article_unread">Статус: не прочитано</string>
+    <string name="back">Назад</string>
+    <string name="mountains_description">Горная тропа</string>
+    <string name="forest_description">Лесная тропа</string>
+    <string name="mountains_credit">Фото: Salwa Farwaneh Dameh (CC0)</string>
+    <string name="forest_credit">Фото: Thomas Metaxas (CC BY-SA 4.0)</string>
+    <string name="mountains_url" translatable="false" formatted="false">https://upload.wikimedia.org/wikipedia/commons/1/1e/Mountain_trail_landscape_in_the_United_States_%281990s%29.jpg</string>
+    <string name="forest_url" translatable="false" formatted="false">https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Forest_Hiking_Trail.jpg/960px-Forest_Hiking_Trail.jpg</string>
 </resources>
