@@ -48,3 +48,21 @@
 
 P.S. в качестве примера взяты статьи с https://www.championat.com/ *(не приводите сюда юристов)*
 
+## Источники для приложения «История ИИ»
+
+- Материалы для статей — [заявка Дартмутского проекта](https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html) и [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
+- Снимок ENIAC — армия США, общественное достояние. [Фотография ENIAC на Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Classic_shot_of_the_ENIAC_(full_resolution).jpg)
+- Снимок Frontier — OLCF at ORNL, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). [Фотография Frontier на Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frontier_Supercomputer_(4).jpg)
+
+Для локальных копий уменьшен размер фотографий. На экранах приложения фото обрезаются по размеру блока.
+
+## Проверка на Android 7.0
+
+[Запись сценария в GIF](demo.gif)
+
+События обеих Activity можно посмотреть командой `adb logcat -s MainActivity SecondActivity`.
+
+- При открытии второй статьи первая Activity получает `onPause`. Вторая проходит `onCreate → onStart → onResume`, после чего первая получает `onStop`.
+- При возврате в первую статью и после выхода на домашний экран первая Activity возобновляется через `onRestart → onStart → onResume`.
+- До блокировки поворота обе Activity пересоздавались через `onDestroy → onCreate`. Оценка первой статьи и положение переключателя второй сохранялись. В итоговой сборке обе Activity работают в портретной ориентации.
+

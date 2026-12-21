@@ -1,4 +1,30 @@
 <resources>
-    <string name="app_name">DroidPractice1</string>
-    <string name="article_title">Статья</string>
+    <string name="app_name">История ИИ</string>
+    <string name="back">Назад</string>
+    <string name="share_article">Поделиться статьёй</string>
+    <string name="article_rating">Оценка статьи: %1$d</string>
+    <string name="like">Лайк +1</string>
+    <string name="dislike">Дизлайк −1</string>
+    <string name="open_second_article">Читать о языковых моделях</string>
+    <string name="second_read">Вторая статья прочитана ✓</string>
+    <string name="second_unread">Вторая статья ещё не прочитана</string>
+    <string name="read">Прочитано</string>
+
+    <string name="history_title">Как начинался искусственный интеллект</string>
+    <string name="history_intro">В 1956 году участники проекта в Дартмутском колледже обсуждали, как научить компьютер решать задачи и работать с языком.</string>
+    <string name="history_section_title">От правил к примерам</string>
+    <string name="history_rules">Во многих ранних системах решения описывали вручную. Например, программа могла выбрать действие по правилу «если выполнено условие, сделай это». С новыми ситуациями список правил рос.</string>
+    <string name="history_learning">В машинном обучении часть работы берут на себя данные. Чтобы распознавать рукописные цифры, модели показывают размеченные примеры, а затем проверяют её на новых изображениях.</string>
+    <string name="eniac_description">Люди работают у панелей раннего компьютера ENIAC</string>
+    <string name="eniac_credit">Компьютер ENIAC, 1946 год. Фото армии США</string>
+    <string name="eniac_url" translatable="false">https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Classic_shot_of_the_ENIAC_%28full_resolution%29.jpg/960px-Classic_shot_of_the_ENIAC_%28full_resolution%29.jpg</string>
+
+    <string name="models_title">От трансформеров к языковым моделям</string>
+    <string name="models_intro">В 2017 году группа исследователей представила трансформер и испытала его на машинном переводе.</string>
+    <string name="models_section_title">Как модель продолжает текст</string>
+    <string name="models_transformer">Механизм внимания помогает связать части текста друг с другом. Например, чтобы понять, к кому относится местоимение «она», модели пригодятся слова из предыдущего предложения.</string>
+    <string name="models_generation">При генерации модель оценивает возможные продолжения и добавляет текст по частям. Из этих частей складывается ответ. Он может звучать убедительно даже там, где модель ошиблась.</string>
+    <string name="frontier_description">Стойки суперкомпьютера Frontier</string>
+    <string name="frontier_credit">Суперкомпьютер Frontier. Фото OLCF at ORNL</string>
+    <string name="frontier_url" translatable="false">https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Frontier_Supercomputer_%284%29.jpg/960px-Frontier_Supercomputer_%284%29.jpg</string>
 </resources>
