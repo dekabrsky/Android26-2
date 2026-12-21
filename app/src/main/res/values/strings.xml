@@ -15,4 +15,16 @@
     <string name="likes">👍 %1$d</string>
     <string name="dislikes">👎 %1$d</string>
     <string name="read_jupiter">Читать о Юпитере →</string>
+    <string name="jupiter_category">Солнечная система / 05</string>
+    <string name="back_to_mars">Вернуться к статье о Марсе</string>
+    <string name="jupiter_title">Юпитер — гигант Солнечной системы</string>
+    <string name="jupiter_intro">Посмотри на маленький диск слева. Это Ио, спутник Юпитера. Он чуть крупнее нашей Луны, но на фоне планеты кажется крошечным.</string>
+    <string name="jupiter_image">Ио на фоне светлых и тёмных полос Юпитера. Справа планета погружается в ночь.</string>
+    <string name="jupiter_credit">Юпитер и Ио глазами «Кассини»\nNASA/JPL/University of Arizona · PIA02879</string>
+    <string name="jupiter_size_heading">Одиннадцать Земель в ряд</string>
+    <string name="jupiter_size">Если выстроить вдоль экваториального диаметра Юпитера одиннадцать планет размером с Землю, останется ещё немного места. При этом на один оборот вокруг своей оси Юпитеру нужно всего около десяти часов.</string>
+    <string name="jupiter_bands_heading">Откуда взялись полосы?</string>
+    <string name="jupiter_bands">На снимке мы видим верхушки облаков. Быстрое вращение планеты помогает ветрам образовывать узкие потоки вдоль экватора. В соседних полосах облака могут двигаться в противоположных направлениях.</string>
+    <string name="jupiter_io_heading">Как Юпитер разогревает Ио</string>
+    <string name="jupiter_io">На пути по орбите Ио то приближается к Юпитеру, то удаляется от него. Притяжение гиганта то сильнее, то слабее растягивает спутник. От постоянных деформаций его недра нагреваются. Этого тепла хватает, чтобы питать сотни вулканов.</string>
 </resources>

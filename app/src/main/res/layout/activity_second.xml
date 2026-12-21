@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -12,7 +11,65 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:title="@string/article_title"
+        android:title="@string/jupiter_category"
+        android:navigationContentDescription="@string/back_to_mars"
         android:navigationIcon="@drawable/arrow_back" />
 
+    <ScrollView
+        android:id="@+id/article_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                style="@style/JupiterTitle"
+                android:text="@string/jupiter_title" />
+
+            <TextView
+                style="@style/JupiterBody"
+                android:text="@string/jupiter_intro" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:layout_marginTop="16dp"
+                android:background="@android:color/black"
+                android:contentDescription="@string/jupiter_image"
+                android:scaleType="fitCenter"
+                android:src="@drawable/jupiter" />
+
+            <TextView
+                style="@style/JupiterCaption"
+                android:text="@string/jupiter_credit" />
+
+            <TextView
+                style="@style/JupiterHeading"
+                android:text="@string/jupiter_size_heading" />
+
+            <TextView
+                style="@style/JupiterBody"
+                android:text="@string/jupiter_size" />
+
+            <TextView
+                style="@style/JupiterHeading"
+                android:text="@string/jupiter_bands_heading" />
+
+            <TextView
+                style="@style/JupiterBody"
+                android:text="@string/jupiter_bands" />
+
+            <TextView
+                style="@style/JupiterHeading"
+                android:text="@string/jupiter_io_heading" />
+
+            <TextView
+                style="@style/JupiterBody"
+                android:text="@string/jupiter_io" />
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>
