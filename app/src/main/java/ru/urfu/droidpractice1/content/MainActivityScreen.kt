@@ -5,6 +5,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,10 +15,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -83,6 +89,7 @@ private fun MarsArticle() {
         Text(stringResource(R.string.mars_sunset), style = type.bodyLarge)
         Text(stringResource(R.string.mars_time_title), style = type.titleLarge)
         Text(stringResource(R.string.mars_time), style = type.bodyLarge)
+        ArticleRating()
         Button(
             modifier = Modifier.fillMaxWidth(),
             onClick = {
@@ -105,6 +112,28 @@ private fun MarsArticle() {
         ) {
             Text(stringResource(R.string.share_article))
         }
+    }
+}
+
+private enum class Rating { NONE, LIKE, DISLIKE }
+
+@Composable
+private fun ArticleRating() {
+    var rating by rememberSaveable { mutableStateOf(Rating.NONE) }
+    val liked = rating == Rating.LIKE
+    val disliked = rating == Rating.DISLIKE
+
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        FilterChip(
+            selected = liked,
+            onClick = { rating = if (liked) Rating.NONE else Rating.LIKE },
+            label = { Text(stringResource(R.string.likes, if (liked) 1 else 0)) }
+        )
+        FilterChip(
+            selected = disliked,
+            onClick = { rating = if (disliked) Rating.NONE else Rating.DISLIKE },
+            label = { Text(stringResource(R.string.dislikes, if (disliked) 1 else 0)) }
+        )
     }
 }
 
