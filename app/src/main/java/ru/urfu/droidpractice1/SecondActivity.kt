@@ -1,10 +1,14 @@
 package ru.urfu.droidpractice1
 
-import androidx.activity.ComponentActivity
+import android.content.Intent
 import android.os.Bundle
 import ru.urfu.droidpractice1.databinding.ActivitySecondBinding
 
-class SecondActivity : ComponentActivity() {
+class SecondActivity : LoggingActivity() {
+
+    companion object {
+        const val EXTRA_READ = "ru.urfu.droidpractice1.JUPITER_READ"
+    }
 
     private lateinit var binding: ActivitySecondBinding
 
@@ -13,6 +17,11 @@ class SecondActivity : ComponentActivity() {
         binding = ActivitySecondBinding.inflate(layoutInflater)
         val view = binding.root
         setContentView(view)
+
+        binding.readSwitch.isChecked = intent.getBooleanExtra(EXTRA_READ, false)
+        binding.readSwitch.setOnCheckedChangeListener { _, checked ->
+            setResult(RESULT_OK, Intent().putExtra(EXTRA_READ, checked))
+        }
 
         binding.toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
     }
