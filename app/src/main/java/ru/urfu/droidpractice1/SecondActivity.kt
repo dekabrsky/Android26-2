@@ -2,10 +2,9 @@ package ru.urfu.droidpractice1
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import ru.urfu.droidpractice1.databinding.ActivitySecondBinding
 
-class SecondActivity : ComponentActivity() {
+class SecondActivity : LoggingActivity() {
 
     companion object {
         const val EXTRA_READ = "ru.urfu.droidpractice1.JUPITER_READ"
