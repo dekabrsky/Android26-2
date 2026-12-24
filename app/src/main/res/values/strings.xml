@@ -1,4 +1,11 @@
 <resources>
     <string name="app_name">DroidPractice1</string>
     <string name="article_title">Статья</string>
+    <string name="first_title">Зачем нам нужен сон</string>
+    <string name="first_lead">Ночь без отдыха заметна уже на следующее утро.</string>
+    <string name="first_body">Во сне организм восстанавливается, а мозг закрепляет то, что мы узнали за день. Взрослому обычно нужно не меньше семи часов.\n\nПомогают простые привычки: ложиться в одно время, проветривать комнату и убирать телефон перед сном.</string>
+    <string name="second_title">Кофе и бодрость</string>
+    <string name="second_lead">Почему чашка кофе помогает проснуться?</string>
+    <string name="second_body">Кофеин мешает аденозину, веществу, которое вызывает сонливость, связываться с рецепторами. Поэтому усталость чувствуется слабее.\n\nЭффект держится несколько часов, так что вечерний кофе может мешать уснуть.</string>
+    <string name="read">Прочитано</string>
 </resources>
